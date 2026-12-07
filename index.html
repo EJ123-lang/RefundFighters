@@ -12,6 +12,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#14192B;--ink2:#1F2A44;--paper:#FBF8F3;--accent:#E4572E;--accent2:#FF7A4D;--muted:#5B6475;--rule:#E6E0D6;--soft:#F2EDE4;--good:#1D7A55}
+  html[data-theme="dark"]{--ink:#F3EEE6;--ink2:#1A2138;--paper:#0E1220;--muted:#A3AABD;--rule:#262D45;--soft:#1A2034}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .toc,html[data-theme="dark"] .math,html[data-theme="dark"] details,html[data-theme="dark"] .templates span,html[data-theme="dark"] .letter,html[data-theme="dark"] .col.good,html[data-theme="dark"] .pill,html[data-theme="dark"] .page.back,html[data-theme="dark"] .trustcard,html[data-theme="dark"] .sample{background:#151B2E}
+  html[data-theme="dark"] nav{background:rgba(14,18,32,.85)}
+  html[data-theme="dark"] .strip,html[data-theme="dark"] .pricecard{background:#060912}
+  html[data-theme="dark"] .letter{color:#DDE2F0}
+  .theme{background:none;border:1px solid var(--rule);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;color:var(--ink)}
+  .glow{position:absolute;inset:auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(228,87,46,.22),transparent 65%);right:-120px;top:-140px;pointer-events:none;z-index:0}
+  .hero .wrap{position:relative;z-index:1}
+  .sample{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#fff;border:2px dashed var(--accent);border-radius:22px;padding:30px 34px}
+  .sample .big{font-size:46px}
+  .sample h3{margin:0 0 4px;font-size:22px}
+  .sample p{margin:0;color:var(--muted)}
+  .trust{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .trustcard{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:30px}
+  .trustcard .row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--soft)}
+  .trustcard .row:last-child{border:0}
+  .trustcard .row b{font-size:22px}
+  .badge{width:210px;height:210px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--accent),#C9401C,var(--accent));display:grid;place-items:center;color:#fff;text-align:center;box-shadow:0 30px 60px -25px rgba(228,87,46,.9);animation:spin 22s linear infinite}
+  .badge>div{width:176px;height:176px;border-radius:50%;border:2px dashed rgba(255,255,255,.6);display:grid;place-items:center;animation:spin 22s linear infinite reverse;font-weight:800;line-height:1.15}
+  .badge big{display:block;font-family:Fraunces,serif;font-size:56px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .chips span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--soft)}
+  @media (max-width:900px){.sample,.trust{grid-template-columns:1fr;text-align:center}.sample .btn{justify-self:center}}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -173,20 +197,22 @@
       <a href="#inside">What's inside</a>
       <a href="#faq">FAQ</a>
       <!-- Replace href with the Paddle checkout link once live -->
+      <button class="theme" id="theme" aria-label="Toggle dark mode">◐</button>
       <a class="btn sm" href="#pricing">Get it: R300</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
+  <div class="glow"></div>
   <div class="wrap">
     <div>
       <span class="pill"><b></b>For South African consumers</span>
-      <h1>Get back the money they <em>shouldn't have</em> taken.</h1>
+      <h1>Charged unfairly? <em>Fight back</em> and win.</h1>
       <p class="lede">Word-for-word scripts, ten copy-paste letters and a clear escalation plan for surprise bank fees, subscriptions that won't cancel, and refunds that never arrive.</p>
       <div class="ctas">
         <a class="btn" href="#pricing">Get Refund Fighter: R300 →</a>
-        <a class="btn ghost" href="#inside">See what's inside</a>
+        <a class="btn ghost" href="#sample">Read a free sample</a>
       </div>
       <div class="meta"><span>Instant PDF download</span><span>Once-off, no subscription</span><span>7-day refund</span></div>
     </div>
@@ -215,6 +241,16 @@
     <span>Surprise bank fees</span><span>Free trials that started billing</span><span>Refunds "still processing"</span><span>Return fees nobody mentioned</span><span>Charged twice</span><span>Endless phone menus</span><span>Price hikes you never agreed to</span>
   </div>
 </div>
+
+<section id="sample" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sample reveal">
+      <div class="big">📄</div>
+      <div><h3>Try it before you buy</h3><p>Download the first three pages free: the cover, the overview and the full 20-minute money audit. No email needed.</p></div>
+      <a class="btn" href="/sample/Refund-Fighter-free-sample.pdf" download>Download free sample</a>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -298,6 +334,26 @@
   </div>
 </section>
 
+<section style="padding-top:0">
+  <div class="wrap trust">
+    <div class="reveal">
+      <div class="kicker">Why trust it</div>
+      <h2>Built for real people, not lawyers.</h2>
+      <p class="sub">Refund Fighter is made by a small independent team in Randfontein, Gauteng. It's written in plain English, and it gives you the exact words to use, not theory.</p>
+      <div class="trustcard" style="margin-top:24px">
+        <div class="row"><b>🇿🇦</b><div><strong>Made for South Africa</strong><br><span style="color:var(--muted)">Points to local complaint routes such as your bank's dispute process and the relevant ombud.</span></div></div>
+        <div class="row"><b>🔒</b><div><strong>Secure checkout</strong><br><span style="color:var(--muted)">Payments are processed by Paddle. We never see your card details.</span></div></div>
+        <div class="row"><b>✉️</b><div><strong>Real support</strong><br><span style="color:var(--muted)">Questions? Email ejhattingh1@gmail.com and a person replies.</span></div></div>
+      </div>
+      <div class="chips"><span>Plain English</span><span>No subscription</span><span>Instant download</span><span>Printable</span></div>
+    </div>
+    <div class="reveal" style="text-align:center">
+      <div class="badge"><div><span><big>7</big>DAY<br>MONEY-BACK</span></div></div>
+      <p class="sub" style="margin:26px auto 0;max-width:380px">Not useful? Email us within 7 days for a full refund. No forms, no runaround. See our <a href="/refunds">refund policy</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section id="pricing" style="padding-top:0">
   <div class="wrap price-wrap">
     <div class="reveal">
@@ -366,6 +422,17 @@
 </footer>
 
 <script>
+  (function(){
+    var root=document.documentElement,key='rf-theme',saved=null;
+    try{saved=localStorage.getItem(key)}catch(e){}
+    var dark=saved?saved==='dark':window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+    if(dark)root.setAttribute('data-theme','dark');
+    document.getElementById('theme').addEventListener('click',function(){
+      var d=root.getAttribute('data-theme')==='dark';
+      if(d)root.removeAttribute('data-theme');else root.setAttribute('data-theme','dark');
+      try{localStorage.setItem(key,d?'light':'dark')}catch(e){}
+    });
+  })();
   (function(){
     var els=document.querySelectorAll('.reveal');
     if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
