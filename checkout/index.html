@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Refund Fighter</title>
+<meta name="robots" content="noindex">
+<style>
+  body{margin:0;font-family:Inter,Helvetica,Arial,sans-serif;background:#FBF8F3;color:#14192B;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}
+  .box{max-width:440px}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 10px}
+  p{color:#5B6475}
+  .spin{width:42px;height:42px;border:4px solid #F2EDE4;border-top-color:#E4572E;border-radius:50%;margin:0 auto 22px;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .btn{display:inline-block;margin-top:14px;background:#E4572E;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;border:0;font-size:16px;cursor:pointer}
+  a{color:#14192B}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="spin" id="spin"></div>
+  <h1>Opening secure checkout…</h1>
+  <p>Refund Fighter · R300 once-off. Payment is processed securely by Paddle.</p>
+  <button class="btn" id="open" type="button">Open checkout</button>
+  <p style="font-size:13px;margin-top:22px"><a href="/">← Back to Refund Fighter</a></p>
+</div>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  var PRICE_ID = "pri_01m97wv3q72f52zdk3ps06h9hk";
+  Paddle.Initialize({
+    token: "live_a7f4f684c5fd27870f6c11f3f06",
+    eventCallback: function (e) {
+      if (e && e.name === "checkout.closed") { document.getElementById("spin").style.display = "none"; }
+    }
+  });
+  function openCheckout() {
+    Paddle.Checkout.open({
+      items: [{ priceId: PRICE_ID, quantity: 1 }],
+      settings: { displayMode: "overlay", theme: "light", locale: "en", successUrl: location.origin + "/thanks/" }
+    });
+  }
+  document.getElementById("open").addEventListener("click", openCheckout);
+  // Paddle payment links arrive with ?_ptxn=…; Paddle.js opens those automatically.
+  if (!new URLSearchParams(location.search).has("_ptxn")) { openCheckout(); }
+</script>
+</body>
+</html>
